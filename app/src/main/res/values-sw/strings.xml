@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- App -->
+    <string name="app_name">BSC</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Dashibodi ya BSC</string>
+    <string name="admin_panel">Jopo la Msimamizi</string>
+    <string name="upload_video">Pakia Video</string>
+    <string name="title_activity_upload_video">Pakia Video</string>
+
+    <string name="upload_book">Pakia Kitabu</string>
+    <string name="available_courses">Kozi Zinazopatikana</string>
+    <string name="notification_new_course">Kozi Mpya Imeongezwa</string>
+    <string name="notification_new_course_desc">Kozi mpya ya Usalama wa Mtandao sasa inapatikana.</string>
+
+    <string name="notification_video">Video Mpya Imeongezwa</string>
+    <string name="notification_video_desc">Video mpya ya mafunzo ya mtandao imeongezwa.</string>
+
+    <string name="notification_system">Sasisho la Mfumo</string>
+    <string name="notification_system_desc">Marekebisho ya hitilafu na maboresho ya utendaji.</string>
+
+
+    <!-- Settings -->
+    <string name="settings">Mipangilio</string>
+    <string name="dark_mode">Hali ya Giza</string>
+    <string name="notifications">Arifa</string>
+    <string name="language">Lugha</string>
+    <string name="english">Kiingereza</string>
+    <string name="swahili">Kiswahili</string>
+
+    <!-- Auth / Messages -->
+    <string name="welcome">Karibu!</string>
+    <string name="logged_out">Umeondoka kikamilifu</string>
+    <string name="login_failed">Kuingia kumeshindikana</string>
+    <string name="invalid_username">Jina la mtumiaji si sahihi</string>
+    <string name="invalid_password">Nenosiri lazima liwe na herufi zaidi ya 5</string>
+
+    <!-- Login -->
+    <string name="prompt_email">Barua pepe</string>
+    <string name="prompt_password">Nenosiri</string>
+    <string name="action_sign_in">Ingia au jisajili</string>
+    <string name="action_sign_in_short">Ingia</string>
+
+    <!-- Navigation -->
+    <string name="first_fragment_label">Sehemu ya Kwanza</string>
+    <string name="second_fragment_label">Sehemu ya Pili</string>
+    <string name="next">Ifuatayo</string>
+    <string name="previous">Iliyopita</string>
+
+
+    <string name="lorem_ipsum">
+    Huu ni maandishi ya mfano kwa ajili ya majaribio.
+</string>
+
+
+</resources>

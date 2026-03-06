@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#FAFAFA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Contact Us"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_gravity="center"
+            android:paddingBottom="20dp"
+            android:textColor="#333333"/>
+
+        <!-- Call -->
+        <Button
+            android:id="@+id/btnCall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Call Customer Service 📞"
+            android:textColor="@android:color/white"
+            android:background="@drawable/btn_gradient_style"
+            android:layout_marginTop="10dp"/>
+
+        <!-- Instagram -->
+        <Button
+            android:id="@+id/btnInstagram"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Instagram 📸"
+            android:textColor="@android:color/white"
+            android:background="@drawable/btn_gradient_style"
+            android:layout_marginTop="10dp"/>
+
+        <!-- Facebook -->
+        <Button
+            android:id="@+id/btnFacebook"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Facebook 📘"
+            android:textColor="@android:color/white"
+            android:background="@drawable/btn_gradient_style"
+            android:layout_marginTop="10dp"/>
+
+        <!-- Location -->
+        <Button
+            android:id="@+id/btnLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Our Location 📍"
+            android:textColor="@android:color/white"
+            android:background="@drawable/btn_gradient_style"
+            android:layout_marginTop="10dp"/>
+
+        <!-- Comment -->
+        <EditText
+            android:id="@+id/etComment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Write your comment..."
+            android:minLines="4"
+            android:gravity="top"
+            android:padding="10dp"
+            android:background="@drawable/button_rounded"
+            android:layout_marginTop="20dp"
+            android:textColor="#333333"
+            android:textColorHint="#999999"/>
+
+        <!-- Send Comment -->
+        <Button
+            android:id="@+id/btnSendComment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Send Comment 💬"
+            android:textColor="@android:color/white"
+            android:background="@drawable/btn_gradient_style"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+</ScrollView>
