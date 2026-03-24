@@ -12,6 +12,10 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.bsc.database.CourseContent;
+import com.example.bsc.database.DatabaseHelper;
+import com.example.bsc.database.SessionManager;
+
 import java.util.List;
 
 public class UploadVideoActivity extends AppCompatActivity {
@@ -20,6 +24,9 @@ public class UploadVideoActivity extends AppCompatActivity {
     private EditText etVideoName;
     private Button btnSelectVideo, btnUploadVideo;
     private Uri selectedVideoUri;
+
+    private DatabaseHelper databaseHelper;
+    private SessionManager sessionManager;
 
     private final ActivityResultLauncher<String> selectVideoLauncher =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {

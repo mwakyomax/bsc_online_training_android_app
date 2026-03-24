@@ -6,12 +6,16 @@ import android.text.TextUtils;
 import android.util.Patterns;
 import android.view.View;
 import android.widget.Button;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.bsc.database.DatabaseHelper;
+import com.example.bsc.database.User;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -29,8 +33,13 @@ public class signup extends AppCompatActivity {
     private TextInputLayout textInputLayoutPassword;
     private TextInputLayout textInputLayoutConfirmPassword;
 
+    private RadioGroup radioGroupRole;
+    private RadioButton radioStudent, radioAdmin;
+
     private Button buttonSave;
     private TextView textViewLogin;
+
+    private DatabaseHelper databaseHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,8 +74,14 @@ public class signup extends AppCompatActivity {
         textInputLayoutPassword = findViewById(R.id.textInputLayoutPassword);
         textInputLayoutConfirmPassword = findViewById(R.id.textInputLayoutConfirmPassword);
 
+        radioGroupRole = findViewById(R.id.radioGroupRole);
+        radioStudent = findViewById(R.id.radioStudent);
+        radioAdmin = findViewById(R.id.radioAdmin);
+
         buttonSave = findViewById(R.id.buttonSave);
         textViewLogin = findViewById(R.id.textViewLogin);
+
+        databaseHelper = DatabaseHelper.getInstance(this);
     }
 
     private void attemptSignUp() {
@@ -128,17 +143,36 @@ public class signup extends AppCompatActivity {
 
         if (!isValid) return;
 
+        if (databaseHelper.checkEmailExists(email)) {
+            textInputLayoutEmail.setError("Email already registered");
+            editTextEmail.requestFocus();
+            return;
+        }
+
+        if (databaseHelper.checkPhoneExists(phone)) {
+            textInputLayoutPhone.setError("Phone number already registered");
+            editTextPhone.requestFocus();
+            return;
+        }
+
+        String role = radioStudent.isChecked() ? User.ROLE_STUDENT : User.ROLE_ADMIN;
+
         buttonSave.setText("CREATING ACCOUNT...");
         buttonSave.setEnabled(false);
 
         new android.os.Handler().postDelayed(() -> {
-            Toast.makeText(signup.this, "Account created successfully!", Toast.LENGTH_SHORT).show();
+            User newUser = new User(name, email, phone, password, role);
+            long userId = databaseHelper.insertUser(newUser);
 
-            Intent intent = new Intent(signup.this, login.class);
-            intent.putExtra("email", email);
-            intent.putExtra("password", password);
-            startActivity(intent);
-            finish();
+            if (userId > 0) {
+                Toast.makeText(signup.this, "Account created successfully!", Toast.LENGTH_SHORT).show();
+
+                Intent intent = new Intent(signup.this, login.class);
+                startActivity(intent);
+                finish();
+            } else {
+                Toast.makeText(signup.this, "Failed to create account. Please try again.", Toast.LENGTH_SHORT).show();
+            }
 
             buttonSave.setText("CREATE ACCOUNT");
             buttonSave.setEnabled(true);

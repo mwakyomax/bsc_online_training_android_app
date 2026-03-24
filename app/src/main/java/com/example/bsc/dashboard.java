@@ -14,6 +14,8 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.bsc.database.SessionManager;
+import com.example.bsc.database.User;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.List;
@@ -30,6 +32,9 @@ public class dashboard extends AppCompatActivity {
     private List<Course> courseList;
     private CourseAdapter adapter;
 
+    private SessionManager sessionManager;
+    private User currentUser;
+
     // ✅ Added fields to store logged-in user info
     private String userEmail;
     private String userPhone;
@@ -39,14 +44,26 @@ public class dashboard extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
-        // Admin flag and user info from login activity
+        sessionManager = new SessionManager(this);
+        
+        // Check if user is logged in
+        if (!sessionManager.isLoggedIn()) {
+            startActivity(new Intent(this, login.class));
+            finish();
+            return;
+        }
+
+        currentUser = sessionManager.getLoggedInUser();
+        isAdmin = currentUser != null && currentUser.isAdmin();
+
+        // Get user info from session or intent
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
-            isAdmin = extras.getBoolean("isAdmin", false);
-
-            // ✅ Retrieve email and phone
-            userEmail = extras.getString("email");
-            userPhone = extras.getString("phone");
+            userEmail = extras.getString("email", currentUser != null ? currentUser.getEmail() : "");
+            userPhone = extras.getString("phone", currentUser != null ? currentUser.getPhone() : "");
+        } else if (currentUser != null) {
+            userEmail = currentUser.getEmail();
+            userPhone = currentUser.getPhone();
         }
 
         initViews();
@@ -159,6 +176,7 @@ public class dashboard extends AppCompatActivity {
     }
 
     private void logout() {
+        sessionManager.logout();
         Intent intent = new Intent(this, login.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);

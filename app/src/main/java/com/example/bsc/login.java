@@ -11,18 +11,21 @@ import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.bsc.database.DatabaseHelper;
+import com.example.bsc.database.SessionManager;
+import com.example.bsc.database.User;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 public class login extends AppCompatActivity {
 
-    private TextInputEditText editTextEmail, editTextPhone;
-    private TextInputLayout textInputLayoutEmail, textInputLayoutPhone;
+    private TextInputEditText editTextEmail, editTextPassword;
+    private TextInputLayout textInputLayoutEmail, textInputLayoutPassword;
     private Button buttonLogin;
     private TextView textViewForgotPassword, textViewSignUp;
 
-    private final String ADMIN_EMAIL = "eliezaeliezer1318@gmail.com";
-    private final String ADMIN_PHONE = "0745994400";
+    private DatabaseHelper databaseHelper;
+    private SessionManager sessionManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,20 +50,23 @@ public class login extends AppCompatActivity {
 
     private void initializeViews() {
         editTextEmail = findViewById(R.id.editTextEmail);
-        editTextPhone = findViewById(R.id.editTextPhone);
+        editTextPassword = findViewById(R.id.editTextPassword);
         textInputLayoutEmail = findViewById(R.id.textInputLayoutEmail);
-        textInputLayoutPhone = findViewById(R.id.textInputLayoutPhone);
+        textInputLayoutPassword = findViewById(R.id.textInputLayoutPassword);
         buttonLogin = findViewById(R.id.buttonLogin);
         textViewForgotPassword = findViewById(R.id.textViewForgotPassword);
         textViewSignUp = findViewById(R.id.textViewSignUp);
+        
+        databaseHelper = DatabaseHelper.getInstance(this);
+        sessionManager = new SessionManager(this);
     }
 
     private void attemptLogin() {
         textInputLayoutEmail.setError(null);
-        textInputLayoutPhone.setError(null);
+        textInputLayoutPassword.setError(null);
 
         String email = editTextEmail.getText().toString().trim();
-        String phone = editTextPhone.getText().toString().trim();
+        String password = editTextPassword.getText().toString().trim();
 
         if (TextUtils.isEmpty(email)) {
             textInputLayoutEmail.setError("Email is required");
@@ -74,15 +80,9 @@ public class login extends AppCompatActivity {
             return;
         }
 
-        if (TextUtils.isEmpty(phone)) {
-            textInputLayoutPhone.setError("Phone number is required");
-            editTextPhone.requestFocus();
-            return;
-        }
-
-        if (phone.length() < 10) {
-            textInputLayoutPhone.setError("Enter a valid phone number");
-            editTextPhone.requestFocus();
+        if (TextUtils.isEmpty(password)) {
+            textInputLayoutPassword.setError("Password is required");
+            editTextPassword.requestFocus();
             return;
         }
 
@@ -90,20 +90,24 @@ public class login extends AppCompatActivity {
         buttonLogin.setEnabled(false);
 
         new android.os.Handler().postDelayed(() -> {
-            if (!email.isEmpty() && !phone.isEmpty()) {
-                Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show();
+            User user = databaseHelper.getUserByEmailAndPassword(email, password);
+            
+            if (user != null) {
+                sessionManager.createLoginSession(user);
+                
+                String roleMessage = user.isAdmin() ? "Admin" : "Student";
+                Toast.makeText(this, "Login successful! Welcome " + roleMessage, Toast.LENGTH_SHORT).show();
 
                 Intent intent = new Intent(this, dashboard.class);
-                intent.putExtra("email", email);
-                intent.putExtra("phone", phone);
-
-                boolean isAdmin = email.equals(ADMIN_EMAIL) && phone.equals(ADMIN_PHONE);
-                intent.putExtra("isAdmin", isAdmin);
+                intent.putExtra("email", user.getEmail());
+                intent.putExtra("name", user.getName());
+                intent.putExtra("role", user.getRole());
+                intent.putExtra("isAdmin", user.isAdmin());
 
                 startActivity(intent);
                 finish();
             } else {
-                Toast.makeText(this, "Invalid credentials", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
             }
 
             buttonLogin.setText("LOGIN");
@@ -125,8 +129,8 @@ public class login extends AppCompatActivity {
             if (hasFocus) textInputLayoutEmail.setError(null);
         });
 
-        editTextPhone.setOnFocusChangeListener((v, hasFocus) -> {
-            if (hasFocus) textInputLayoutPhone.setError(null);
+        editTextPassword.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) textInputLayoutPassword.setError(null);
         });
     }
 }

@@ -40,22 +40,22 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/textInputLayoutPhone"
+        android:id="@+id/textInputLayoutPassword"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="32dp"
         app:boxStrokeColor="@color/purple_500"
         app:hintTextColor="@color/purple_500"
-        app:endIconMode="clear_text"
+        app:endIconMode="password_toggle"
         app:endIconTint="@color/purple_500">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/editTextPhone"
+            android:id="@+id/editTextPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Phone Number"
-            android:inputType="phone"
+            android:hint="Password"
+            android:inputType="textPassword"
             android:textSize="16sp" />
     </com.google.android.material.textfield.TextInputLayout>
 
